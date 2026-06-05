@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview — Coroa House Conf</title>
+<style>
+  :root {
+    --black: #090403;
+    --cream: #fff1dc;
+    --orange: #e86a2a;
+    --amber: #f3b36a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 190vh;
+    font-family: Arial, sans-serif;
+    background: #050201;
+    color: var(--cream);
+  }
+  .preview-hero {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(232,106,42,.65), rgba(80,24,10,.6) 28%, rgba(8,3,2,.96) 72%),
+      linear-gradient(180deg, #180804, #050201);
+  }
+  .preview-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,241,220,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,241,220,.055) 1px, transparent 1px);
+    background-size: 120px 120px;
+    opacity: .55;
+  }
+  .preview-wrap {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: min(720px, 88vw);
+  }
+  .preview-label {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    color: rgba(255,241,220,.72);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+  .hero-logo-stage {
+    --crown-x: -24px;
+    --crown-y: -150px;
+    --crown-rotate: -2deg;
+    --crown-scale: .78;
+    --crown-light-opacity: .68;
+    position: relative;
+    width: min(680px, 88vw);
+    margin: 0 auto;
+    isolation: isolate;
+  }
+  .hero-logo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    filter: drop-shadow(0 8px 40px rgba(232,106,42,.42));
+  }
+  .hero-crown-light {
+    position: absolute;
+    left: 58%;
+    top: 22%;
+    z-index: 0;
+    width: clamp(240px, 42vw, 470px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: var(--crown-light-opacity);
+    background: radial-gradient(circle, rgba(255,206,127,.34) 0%, rgba(232,106,42,.18) 28%, rgba(232,106,42,.06) 46%, transparent 70%);
+    filter: blur(18px);
+    mix-blend-mode: screen;
+    transform: translate(-50%, -50%) translate3d(var(--crown-x), calc(var(--crown-y) + 12px), 0) scale(var(--crown-scale));
+  }
+  .hero-crown {
+    position: absolute;
+    left: 58%;
+    top: 28%;
+    z-index: 1;
+    width: clamp(220px, 34vw, 355px);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: 47% 52%;
+    transform: translate(-50%, -50%) translate3d(var(--crown-x), var(--crown-y), 0) rotate(var(--crown-rotate)) scale(var(--crown-scale));
+    filter: drop-shadow(0 20px 34px rgba(0,0,0,.38)) drop-shadow(0 0 22px rgba(232,106,42,.18));
+  }
+  .hero-crown-back { opacity: .94; }
+  .hero-crown-front {
+    z-index: 3;
+    opacity: .92;
+    clip-path: polygon(0 47%, 100% 35%, 100% 100%, 0 100%);
+  }
+  .hint {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: rgba(255,241,220,.62);
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .spacer-note {
+    padding: 80px 24px;
+    text-align: center;
+    color: rgba(255,241,220,.72);
+  }
+  @media (max-width: 640px) {
+    .hero-logo-stage { width: 88vw; }
+    .hero-crown { width: clamp(190px, 54vw, 245px); left: 57%; top: 27%; }
+    .hero-crown-light { width: clamp(220px, 62vw, 300px); left: 56%; top: 21%; }
+    .hero-crown-front { clip-path: polygon(0 49%, 100% 38%, 100% 100%, 0 100%); }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-label">Preview da animação — role a página</div>
+  <section class="preview-hero" id="hero">
+    <div class="preview-wrap">
+      <div class="hero-logo-stage" id="heroLogoStage">
+        <div class="hero-crown-light" aria-hidden="true"></div>
+        <img class="hero-crown hero-crown-back" src="assets/crown/coroa-house.webp" alt="" aria-hidden="true">
+        <img class="hero-logo" src="assets/logo/logo-houseconf-26.png" alt="House Conf 26">
+        <img class="hero-crown hero-crown-front" src="assets/crown/coroa-house.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+    <div class="hint">Role para ver a coroa encaixar no House</div>
+  </section>
+  <div class="spacer-note">Fim do preview. Este arquivo é só para testar a animação antes de publicar.</div>
+<script>
+(function () {
+  const hero = document.getElementById('hero');
+  const crownStage = document.getElementById('heroLogoStage');
+  if (!hero || !crownStage) return;
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+  const lerp = (start, end, progress) => start + (end - start) * progress;
+  const smooth = (progress) => progress * progress * (3 - 2 * progress);
+
+  function getPreset() {
+    const mobile = window.innerWidth < 640;
+    return mobile
+      ? { startX: -8, startY: -126, endX: 58, endY: -8, startR: -2, endR: 18, startS: .78, endS: .72 }
+      : { startX: -24, startY: -150, endX: 112, endY: -6, startR: -2, endR: 18, startS: .78, endS: .86 };
+  }
+
+  function update() {
+    const preset = getPreset();
+    const progress = clamp(window.scrollY / (window.innerHeight * .75), 0, 1);
+    const eased = smooth(progress);
+    crownStage.style.setProperty('--crown-x', `${lerp(preset.startX, preset.endX, eased).toFixed(1)}px`);
+    crownStage.style.setProperty('--crown-y', `${lerp(preset.startY, preset.endY, eased).toFixed(1)}px`);
+    crownStage.style.setProperty('--crown-rotate', `${lerp(preset.startR, preset.endR, eased).toFixed(2)}deg`);
+    crownStage.style.setProperty('--crown-scale', lerp(preset.startS, preset.endS, eased).toFixed(3));
+    crownStage.style.setProperty('--crown-light-opacity', lerp(.72, .24, eased).toFixed(3));
+  }
+
+  window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', () => requestAnimationFrame(update), { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
